@@ -1,4 +1,4 @@
-package io.github.nakasho.mybatis.parts;
+package io.github.nakasho.mybatis.generator.custom.plugin;
 
 import org.mybatis.generator.api.IntrospectedTable;
 import org.mybatis.generator.api.PluginAdapter;

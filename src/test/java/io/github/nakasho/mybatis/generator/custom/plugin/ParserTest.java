@@ -1,10 +1,10 @@
-package com.github.sho.naka.mybatis.parts;
+package io.github.nakasho.mybatis.generator.custom.plugin;
 
 import org.junit.jupiter.api.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class ParserUtilsTest {
+class ParserTest {
 
     @BeforeAll
     static void beforeAll() {
@@ -31,5 +31,4 @@ class ParserUtilsTest {
     void test() {
         assertEquals(5, 5, "仮テストの確認");
     }
-
 }
