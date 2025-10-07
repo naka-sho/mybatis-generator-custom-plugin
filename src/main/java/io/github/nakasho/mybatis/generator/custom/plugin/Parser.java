@@ -1,4 +1,4 @@
-package io.github.nakasho.mybatis.parts;
+package io.github.nakasho.mybatis.generator.custom.plugin;
 
 /**
  * Parser

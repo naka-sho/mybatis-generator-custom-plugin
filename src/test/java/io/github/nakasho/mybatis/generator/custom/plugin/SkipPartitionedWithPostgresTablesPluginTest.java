@@ -13,9 +13,9 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-package com.github.sho.naka.mybatis.parts;
+package io.github.nakasho.mybatis.generator.custom.plugin;
 
-import io.github.nakasho.mybatis.parts.SkipPartitionedWithPostgresTablesPlugin;
+import io.github.nakasho.mybatis.generator.custom.plugin.SkipPartitionedWithPostgresTablesPlugin;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mybatis.generator.config.Context;

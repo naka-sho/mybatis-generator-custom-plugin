@@ -1,8 +1,6 @@
 # mybatis custom plugin
 
-https://central.sonatype.com/artifact/io.github.naka-sho/package-with-hyphen-separator
-
-
+https://github.com/naka-sho/mybatis-generator-custom-plugin
 
 ## Set it to `mybatisGenerator` as shown below.
 
@@ -10,10 +8,47 @@ https://github.com/mybatis/generator
 
 ```groovy
 dependencies {
-    implementation 'io.github.naka-sho:package-with-hyphen-separator:0.0.11'
-    mybatisGenerator 'io.github.naka-sho:package-with-hyphen-separator:0.0.11'
+    implementation 'io.github.naka-sho:mybatis-generator-custom-plugin:1.0.0'
+    mybatisGenerator 'io.github.naka-sho:mybatis-generator-custom-plugin:1.0.0'
 }
 ```
+
+# PostgreSQL TIMESTAMPTZ to OffsetDateTime Mapping
+
+## Description
+
+Adds TimestamptzToOffsetDateTimePlugin, a MyBatis Generator (MBG) plugin that automatically converts PostgreSQL TIMESTAMPTZ (timestamp with time zone) columns to `java.time.OffsetDateTime` instead of the default `java.sql.Timestamp`.
+
+## Background
+
+PostgreSQL's TIMESTAMPTZ type stores timezone-aware timestamps. By default, MyBatis Generator maps TIMESTAMPTZ columns to `java.sql.Timestamp`, which can cause issues:
+- Loss of timezone information
+- Conversion errors when retrieving data from the database
+- Incompatibility with modern Java time API
+
+This plugin automatically changes the mapping to `java.time.OffsetDateTime`, which:
+- Preserves timezone information
+- Works seamlessly with PostgreSQL TIMESTAMPTZ columns
+- Uses the modern Java 8+ time API
+
+## Usage
+
+Add the plugin to your MyBatis Generator configuration:
+
+```xml
+<context id="PostgresContext" targetRuntime="MyBatis3DynamicSql">
+  <jdbcConnection driverClass="org.postgresql.Driver"
+                  connectionURL="jdbc:postgresql://localhost:5432/appdb"
+                  userId="app"
+                  password="secret"/>
+
+  <plugin type="io.github.nakasho.mybatis.generator.custom.plugin.TimestamptzToOffsetDateTimePlugin"/>
+
+  <!-- Other configuration -->
+</context>
+```
+
+The plugin automatically detects TIMESTAMPTZ and "TIMESTAMP WITH TIME ZONE" columns and converts them to `java.time.OffsetDateTime`.
 
 # Configuration Change for Auto-generation Target Tables(with Postgres)
 
@@ -179,7 +214,7 @@ Please add it to the generatorConfiguration plugin.
     <context id="service" targetRuntime="MyBatis3DynamicSql">
         ...
 
-        <plugin type="io.github.nakasho.mybatis.parts.PackageWithHyphenSeparatorPlugin"/>
+        <plugin type="io.github.nakasho.mybatis.generator.custom.plugin.PackageWithHyphenSeparatorPlugin"/>
 
         ...
     </context>
